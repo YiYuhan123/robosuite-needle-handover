@@ -1,0 +1,52 @@
+<mujoco model="forcep2">
+  <compiler angle="radian"/>
+  <asset>
+    <mesh name="forcep2_base_link" file="meshes/forcep2/base_link.obj"/>
+    <mesh name="forcep2_rod_link" file="meshes/forcep2/rod_link.obj"/>
+    <mesh name="forcep2_wrist_link" file="meshes/forcep2/wrist_link.obj"/>
+    <mesh name="forcep2_claw1_link" file="meshes/forcep2/claw1_link.obj"/>
+    <mesh name="forcep2_claw2_link" file="meshes/forcep2/claw2_link.obj"/>
+  </asset>
+  <worldbody>
+    <body name="forcep2_base" pos="-0.0692799223 0.183730122 0.0554660082" quat="3.61999013e-06 4.63875152e-09 -1 -1.29748622e-11">
+      <inertial pos="-0.0694740787 -0.000416406139 0.154690713" mass="0.268121094" diaginertia="0.000267513009 0.000189790298 0.00027940303" quat="0.993476331 -0.114018023 -0.00197232491 -0.000873378594"/>
+      <geom name="base_link_visual" type="mesh" mesh="forcep2_base_link" group="1" contype="0" conaffinity="0" rgba="0.55 0.57 0.6 1"/>
+      <site name="ft_frame" pos="0 0 0" size="0.005" group="2" rgba="1 0 0 1"/>
+      <body name="rod_link" pos="-0.0692699999 -0.183630005 -0.0597640015" quat="2.55971502e-06 0.7071055 0.707108063 2.55972412e-06">
+        <inertial pos="1.41222102e-07 1.55431862e-05 0.254135966" mass="0.00502970535" diaginertia="6.15617755e-05 6.15625322e-05 6.41848246e-08" quat="0.9999578 -5.2305636e-06 -1.31877897e-07 0.00918695703"/>
+        <geom name="rod_link_visual" type="mesh" mesh="forcep2_rod_link" group="1" contype="0" conaffinity="0" rgba="0.72 0.74 0.78 1"/>
+        <body name="wrist_link" pos="0 0 0.450599998" quat="2.55971502e-06 -0.7071055 -2.55972412e-06 -0.707108063">
+          <inertial pos="0.00400689756 2.03118216e-05 -0.000111180947" mass="0.000332651136" diaginertia="2.05162198e-09 3.71793951e-09 5.15873566e-09" quat="0.999282122 0.0378761813 -0.000302922359 0.000770244573"/>
+          <geom name="wrist_link_visual" type="mesh" mesh="forcep2_wrist_link" group="1" contype="0" conaffinity="0" rgba="0.5 0.52 0.56 1"/>
+          <body name="claw1_link" pos="0.0118000004 0 -9.99999975e-05" quat="0.7071055 -0.707108063 0 0">
+            <joint name="jaw1_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="-0.500000 0.000000" damping="1.0" armature="0.001" frictionloss="0.001"/>
+            <inertial pos="0.00440512132 -0.000285637099 0.00122572726" mass="0.000185518715" diaginertia="7.09170278e-10 8.63928395e-09 8.78395312e-09" quat="0.998017013 0.0225845892 0.0497629754 -0.0312376302"/>
+            <geom name="claw1_link_visual" type="mesh" mesh="forcep2_claw1_link" group="1" contype="0" conaffinity="0" rgba="0.38 0.4 0.44 1"/>
+            <geom name="jaw1_pad" type="box" size="0.005 0.000135 0.006" pos="0.0189012642 0.000210007249 9.48765636e-06" group="3" contype="8" conaffinity="1" condim="4" solref="0.002 1" friction="10 0.5 0.05"/>
+          </body>
+          <body name="claw2_link" pos="0.0118000004 0 -9.99999975e-05" quat="0.7071055 -0.707108063 0 0">
+            <joint name="jaw2_joint" type="hinge" pos="0 0 0" axis="0 0 -1" range="0.000000 0.500000" damping="1.0" armature="0.001" frictionloss="0.001"/>
+            <inertial pos="0.00440512132 0.000285637099 -0.00122572726" mass="0.000185518715" diaginertia="7.09170278e-10 8.63928395e-09 8.78395312e-09" quat="0.998017013 0.0225845892 -0.0497629754 0.0312376302"/>
+            <geom name="claw2_link_visual" type="mesh" mesh="forcep2_claw2_link" group="1" contype="0" conaffinity="0" rgba="0.38 0.4 0.44 1"/>
+            <geom name="jaw2_pad" type="box" size="0.005 0.000135 0.006" pos="0.0189012642 -0.000209992751 9.48765636e-06" group="3" contype="16" conaffinity="1" condim="4" solref="0.002 1" friction="10 0.5 0.05"/>
+          </body>
+        </body>
+      </body>
+      <body name="eef" pos="-0.0692760033 -0.183730123 -0.541065264" quat="2.55972874e-06 -0.707106784 0.707106778 -2.55971039e-06">
+        <site name="grip_site" pos="0 0 0" size="0.004" group="2" rgba="1 0 0 1"/>
+        <site name="grip_site_cylinder" pos="0 0 0" size="0.004 0.02" group="2" rgba="1 0 0 0.5"/>
+        <site name="ee_x" pos="0.02 0 0" size="0.003" group="2" rgba="1 0 0 1"/>
+        <site name="ee_y" pos="0 0.02 0" size="0.003" group="2" rgba="0 1 0 1"/>
+        <site name="ee_z" pos="0 0 0.02" size="0.003" group="2" rgba="0 0 1 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="gripper_jaw1" joint="jaw1_joint" kp="200" ctrlrange="-0.500000 0" forcerange="-100 100"/>
+    <position name="gripper_jaw2" joint="jaw2_joint" kp="200" ctrlrange="0 0.500000" forcerange="-100 100"/>
+  </actuator>
+  <sensor>
+    <force name="force_ee" site="ft_frame"/>
+    <torque name="torque_ee" site="ft_frame"/>
+  </sensor>
+</mujoco>

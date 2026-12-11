@@ -1,0 +1,20 @@
+# Python 虚拟环境（其他电脑用 pip 重建）
+.venv/
+.venv_rl_gpu/
+robosuite_env/
+
+# ROS 2 源码安装（用 vcs/colcon 重装）
+ros2_humble/
+
+# robosuite-master：构建产物和官方文档（可从官方仓库重新获取）
+robosuite-master/build/
+robosuite-master/docs/
+robosuite-master/robosuite.egg-info/
+
+# ZCode 助手数据
+.zcode/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
